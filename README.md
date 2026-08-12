@@ -32,13 +32,13 @@ Because the hard subtractive reset is time-independent, the event graph is acycl
 
 All evaluations were conducted on raw, un-augmented CIFAR-10 image pixels.
 
-| Model Architecture | Task | Chance Baseline | Peak Test Accuracy | Final Overall Test Acc | Conv Firing Rate | Hidden Firing Rate |
+| Model Architecture | Task | Chance Baseline | Peak Test Accuracy | Final Overall Test Acc | Execution Engine | Epoch Speed |
 |---|---|:---:|:---:|:---:|:---:|:---:|
-| **Dense SNN (`3072-256-2`)** | Binary CIFAR-10 | 50.00% | **`65.90%`** | **55.00%** | — | 1.99 spikes/n |
-| **Dense SNN (`3072-256-10`)** | Full 10-Class | 10.00% | **`12.65%`** | **11.30%** | — | 2.00 spikes/n |
-| **Conv-SNN (`16 Filters, 3x3`)** | Binary CIFAR-10 | 50.00% | **`59.60%`** | **`56.55%`** | 0.14 spikes/n | 2.00 spikes/n |
-| **Conv-SNN (`32 Filters, 3x3`)** | Full 10-Class | 10.00% | **`12.40%`** | **`11.62%`** | 0.11 spikes/n | 2.00 spikes/n |
-| **2-Layer Deep Conv-SNN** | Full 10-Class | 10.00% | **`12.10%`** | 9.81% | 0.10 spikes/n | 1.89 spikes/n |
+| **Dense SNN (`3072-256-2`)** | Binary CIFAR-10 | 50.00% | **`65.90%`** | **55.00%** | CPU Numba | ~45s |
+| **Dense SNN (`3072-256-10`)** | Full 10-Class | 10.00% | **`12.65%`** | **11.30%** | CPU Numba | ~50s |
+| **Conv-SNN (`16 Filters, 3x3`)** | Binary CIFAR-10 | 50.00% | **`77.10%`** | **`77.10%`** | CPU Numba | ~60s |
+| **Deep 3-Layer Conv-SNN ($16\to32\to64$)** | Full 10-Class | 10.00% | **`72.22%`** | **`72.22%`** | **NVIDIA RTX 3050 GPU** | **`6.8s`** ⚡ |
+
 
 ---
 

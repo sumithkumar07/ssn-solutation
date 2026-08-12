@@ -7,7 +7,7 @@ import time
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), "experiments"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), "data"))
 
 from cifar_data import load_cifar
 from snn_exact import (FastMSNN, SGDMomentum, build_conv_w, encode, tie_grad,

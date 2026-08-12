@@ -13,6 +13,33 @@ def _pct_normalize(x, p_lo=1.0, p_hi=99.0):
     return np.clip((x - lo) / (hi - lo), 0.0, 1.0)
 
 
+def augment_image(img_flat, p_flip=0.5, pad=4, cutout_size=8):
+    """Apply random horizontal flip, random crop, and Cutout to flat 3072 CIFAR image."""
+    img = img_flat.reshape(3, 32, 32)
+    # Random horizontal flip
+    if np.random.rand() < p_flip:
+        img = img[:, :, ::-1]
+    # Random crop with zero padding
+    if pad > 0:
+        padded = np.pad(img, ((0, 0), (pad, pad), (pad, pad)), mode='constant', constant_values=0)
+        r_off = np.random.randint(0, 2 * pad + 1)
+        c_off = np.random.randint(0, 2 * pad + 1)
+        img = padded[:, r_off:r_off + 32, c_off:c_off + 32]
+    # Cutout / Random Erasing
+    if cutout_size > 0 and np.random.rand() < 0.5:
+        h, w = 32, 32
+        cy = np.random.randint(0, h)
+        cx = np.random.randint(0, w)
+        y1 = np.clip(cy - cutout_size // 2, 0, h)
+        y2 = np.clip(cy + cutout_size // 2, 0, h)
+        x1 = np.clip(cx - cutout_size // 2, 0, w)
+        x2 = np.clip(cx + cutout_size // 2, 0, w)
+        img[:, y1:y2, x1:x2] = 0.0
+    return img.ravel()
+
+
+
+
 def load_cifar(n_train=50000, n_test=10000, smoke=False, power=2.0):
     """Load CIFAR-10 dataset."""
     possible_paths = [

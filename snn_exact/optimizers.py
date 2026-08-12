@@ -62,3 +62,23 @@ class SGDMomentum:
             lr_scale = self.out_lr_scale if i == len(W) - 1 else 1.0
             self.v[i] = self.momentum * self.v[i] + lr_scale * self.lr * g
             W[i] -= self.v[i]
+
+
+class CosineAnnealingLR:
+    """Cosine Annealing Learning Rate Scheduler."""
+
+    def __init__(self, optimizer, T_max, eta_min=0.0001):
+        self.optimizer = optimizer
+        self.T_max = float(T_max)
+        self.eta_min = float(eta_min)
+        self.base_lr = float(optimizer.lr)
+        self.epoch = 0
+
+    def step(self):
+        self.epoch += 1
+        new_lr = self.eta_min + 0.5 * (self.base_lr - self.eta_min) * (
+            1.0 + np.cos(np.pi * min(self.epoch, self.T_max) / self.T_max)
+        )
+        self.optimizer.lr = float(new_lr)
+        return new_lr
+
